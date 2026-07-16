@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTube</title>
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <a href="./index.html" class="menu_logo"><img src="./images/Без названия93_20260715174426.png" alt="Logo"></a>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Меню">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="header-right" id="header-right">
+      <nav class="menu">
+        <a href="./index.html" class="menu_link-active">Главная</a>
+        <a href="#" class="menu_link" id="google-auth-btn">Войти / Регистрация</a>
+        <a href="#" class="menu_link profile-nav-btn" id="profile-nav-btn" style="display:none; align-items:center; gap:8px;">
+          <img src="./images/default-avatar.svg" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;background:#555;">
+          <span>@профиль</span>
+        </a>
+      </nav>
+
+      <div class="faq">
+        <button class="faq_button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <div class="faq_settings">
+          <a href="./faq.html">FAQ (Помощь)</a>
+          <a href="#" id="open-upload-modal">Создать видео (нужен аккаунт)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main class="content-section">
+  <div class="section-header">
+    <h2>Опубликованные видео</h2>
+    <div class="search-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="search-input" placeholder="Поиск видео по названию или автору...">
+    </div>
+  </div>
+  <div id="video-grid" class="video-grid">
+    <p id="no-videos">Видео пока нет. Нажмите на шестеренку -> Создать видео!</p>
+  </div>
+</main>
+
+<div id="register-modal" class="modal">
+  <div class="modal-content">
+    <h3 id="auth-title">Регистрация на MTube</h3>
+    
+    <label>@username:</label>
+    <input type="text" id="reg-username" placeholder="ivan_mtube" maxlength="20" autocomplete="username">
+    <span id="username-error" class="error-text"></span>
+
+    <label>Пароль:</label>
+    <input type="password" id="reg-password" maxlength="200" autocomplete="new-password">
+    
+    <div id="confirm-password-group">
+      <label>Повторите пароль:</label>
+      <input type="password" id="reg-confirm-password" maxlength="200" autocomplete="new-password">
+      <span id="password-error" class="error-text"></span>
+    </div>
+
+    <button id="submit-register-btn">Зарегистрироваться</button>
+    
+    <p class="switch-text">
+      <a href="#" id="switch-auth-btn">Уже есть аккаунт? Войти</a>
+    </p>
+  </div>
+</div>
+
+<div id="upload-modal" class="modal">
+  <div class="modal-content">
+    <h3>Добавить новое видео с устройства</h3>
+    
+    <label>Выберите видеофайл:</label>
+    <input type="file" id="video-file" accept="video/*">
+
+    <label>Название видео:</label>
+    <input type="text" id="video-title" placeholder="Введите название" maxlength="100">
+
+    <label>Описание:</label>
+    <textarea id="video-desc" placeholder="О чем ваше видео?" maxlength="5000"></textarea>
+
+    <div id="upload-progress-wrap" style="display:none;">
+      <div style="background:#3c3c3c; border-radius:4px; overflow:hidden; height:20px;">
+        <div id="upload-progress-bar" style="background:#e50914; height:100%; width:0%; color:white; font-size:11px; line-height:20px; text-align:center; transition:width .2s;"></div>
+      </div>
+    </div>
+
+    <button id="submit-video-btn">Опубликовать видео</button>
+  </div>
+</div>
+
+<div id="player-modal" class="modal">
+  <div class="player-content">
+    <span class="close-player">&times;</span>
+    <video id="main-video-player" controls></video>
+    <h2 id="player-video-title"></h2>
+    <div class="author-block">
+      <img id="player-video-avatar" class="player-avatar" src="./images/default-avatar.svg" alt="">
+      <span id="player-video-author"></span>
+      <button id="subscribe-btn">Подписаться</button>
+    </div>
+    <div class="actions-block">
+      <button id="like-btn">❤️ Лайк (<span id="like-count">0</span>)</button>
+    </div>
+    <p id="player-video-desc"></p>
+    <div class="comments-section">
+      <h4>Комментарии</h4>
+      <div class="comment-form">
+        <input type="text" id="new-comment-text" placeholder="Напишите комментарий..." maxlength="1000">
+        <button id="send-comment-btn">Отправить</button>
+      </div>
+      <div id="comments-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="profile-settings-modal" class="modal">
+  <div class="modal-content">
+    <h3>Настройки профиля</h3>
+    
+    <div style="text-align: center; margin-bottom: 15px;">
+      <img id="profile-preview-avatar" src="./images/default-avatar.svg" alt="Аватар" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: #555; display: inline-block;">
+    </div>
+
+    <label>Загрузить новую аватарку:</label>
+    <input type="file" id="profile-avatar-input" accept="image/*">
+
+    <label>Отображаемое имя:</label>
+    <input type="text" id="profile-display-name-input" placeholder="Ваше имя" maxlength="20">
+
+    <button id="save-profile-btn" class="confirm-btn">Сохранить изменения</button>
+    <button id="logout-btn" class="confirm-btn cancel" style="margin-top: 5px; background-color: #555;">Выйти из аккаунта</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTube — FAQ</title>
+  <link rel="stylesheet" href="./styles/style.css">
+  <style>
+    .faq-page {
+      color: #fff;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .faq-page h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .faq-page > p.lead {
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+    .faq-item {
+      background: #2b2b2b;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      color: #e50914;
+      font-size: 22px;
+      margin-left: 12px;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item .faq-answer {
+      padding: 0 20px 18px;
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .faq-page section {
+      margin-bottom: 34px;
+    }
+    .faq-page h2 {
+      font-size: 20px;
+      color: #e50914;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <a href="./index.html" class="menu_logo"><img src="./images/Без названия93_20260715174426.png" alt="Logo"></a>
+    </div>
+    <nav class="menu">
+      <a href="./index.html" class="menu_link">Главная</a>
+    </nav>
+  </header>
+
+  <main class="faq-page">
+    <h1>Часто задаваемые вопросы</h1>
+    <p class="lead">Всё, что нужно знать о том, как устроен MyTube.</p>
+
+    <section>
+      <h2>Аккаунт</h2>
+
+      <details class="faq-item">
+        <summary>Как зарегистрироваться?</summary>
+        <div class="faq-answer">
+          Нажми «Войти / Регистрация» в шапке сайта, придумай имя пользователя (@username, 3–20 символов:
+          латинские буквы, цифры и «_») и пароль от 6 символов. После регистрации ты сразу окажешься
+          в своём аккаунте.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Я забыл пароль — что делать?</summary>
+        <div class="faq-answer">
+          Пока восстановление пароля не реализовано. Если ты забыл пароль, зарегистрируй новый аккаунт
+          с другим именем пользователя.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как изменить имя или аватар?</summary>
+        <div class="faq-answer">
+          Войди в аккаунт, нажми на свой профиль в шапке сайта — откроются настройки, где можно загрузить
+          новую аватарку и изменить отображаемое имя.
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Видео</h2>
+
+      <details class="faq-item">
+        <summary>Как загрузить видео?</summary>
+        <div class="faq-answer">
+          Войди в аккаунт, нажми на шестерёнку в правом верхнем углу → «Создать видео», выбери видеофайл
+          с устройства, укажи название и описание, затем нажми «Опубликовать видео». После загрузки видео
+          сразу появится в общей ленте — его увидят все посетители сайта.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Видно ли моё видео другим людям?</summary>
+        <div class="faq-answer">
+          Да. Все опубликованные видео хранятся на сервере сайта, поэтому их видят все, кто заходит
+          на MyTube — так же, как на настоящем YouTube.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Есть ли ограничение на размер файла?</summary>
+        <div class="faq-answer">
+          Да, есть ограничение на размер видеофайла — конкретное значение можно посмотреть в форме
+          загрузки. Оно нужно, чтобы бесплатное хранилище сайта не переполнялось слишком быстро.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как удалить своё видео?</summary>
+        <div class="faq-answer">
+          На карточке своего видео на главной странице нажми на значок корзины 🗑 и подтверди удаление.
+          Удалить можно только видео, которое загрузил именно ты.
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Лайки, подписки и комментарии</h2>
+
+      <details class="faq-item">
+        <summary>Как поставить лайк?</summary>
+        <div class="faq-answer">
+          Открой видео и нажми кнопку «❤️ Лайк» под плеером. Лайк сразу учитывается для всех — счётчик
+          общий, а не только у тебя в браузере.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как подписаться на автора?</summary>
+        <div class="faq-answer">
+          В окне просмотра видео нажми кнопку «Подписаться» рядом с именем автора. Подписка сохраняется
+          в твоём аккаунте.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Комментарии видят другие пользователи?</summary>
+        <div class="faq-answer">
+          Да, комментарии — общие и появляются у всех в реальном времени, без обновления страницы.
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Технические вопросы</h2>
+
+      <details class="faq-item">
+        <summary>Почему сайт не работает / не даёт зарегистрироваться?</summary>
+        <div class="faq-answer">
+          Скорее всего, не запущен сервер. MyTube работает только тогда, когда на компьютере/хостинге
+          запущена команда <code>npm start</code> в папке <code>server</code>. Подробности — в файле
+          README.md, который идёт вместе с проектом.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>На чём работает сайт?</summary>
+        <div class="faq-answer">
+          MyTube работает на собственном сервере (Node.js) без каких-либо сторонних облачных сервисов —
+          всё хранится локально: аккаунты, видео, лайки и комментарии в обычном файле на диске.
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

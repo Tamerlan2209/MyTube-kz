@@ -1,0 +1,7 @@
+server/node_modules/
+server/.env
+data/db.json
+uploads/videos/*
+uploads/avatars/*
+!uploads/videos/.gitkeep
+!uploads/avatars/.gitkeep
